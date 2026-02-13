@@ -1,0 +1,244 @@
+
+Memory Configuration
+
+Name             Origin             Length             Attributes
+rom              0x0000000000000000 0x0000000000010000 xrl
+ram              0x0000000000100000 0x0000000000100000 w !l
+*default*        0x0000000000000000 0xffffffffffffffff
+
+Linker script and memory map
+
+
+.init           0x0000000000000000       0x1c
+ *(.init)
+ .init          0x0000000000000000       0x1c crt0.o
+                0x0000000000000000                _start
+
+.text           0x000000000000001c     0x1da4
+ *(.text)
+ .text          0x000000000000001c        0x0 crt0.o
+ .text          0x000000000000001c       0xa8 string.o
+                0x000000000000001c                strlen
+                0x0000000000000048                strcmp
+                0x0000000000000074                strcpy
+                0x000000000000008c                memset
+                0x00000000000000a4                memcpy
+ .text          0x00000000000000c4      0x2b8 console.o
+                0x00000000000000c4                putchar
+                0x00000000000000d0                puts
+                0x00000000000000f0                put_uint
+                0x000000000000015c                put_int
+                0x000000000000018c                put_hex
+                0x0000000000000204                printf
+ .text          0x000000000000037c      0x308 block.o
+                0x000000000000037c                block_read
+                0x00000000000003b4                block_write
+                0x00000000000003f0                bitmap_get
+                0x0000000000000460                bitmap_set
+                0x0000000000000530                block_alloc
+                0x000000000000061c                block_free
+ .text          0x0000000000000684      0x2d0 inode.o
+                0x0000000000000684                inode_read
+                0x0000000000000720                inode_write
+                0x00000000000007cc                inode_alloc
+                0x00000000000008a8                inode_free
+ .text          0x0000000000000954      0x6ac dir.o
+                0x0000000000000954                dir_lookup
+                0x0000000000000aa4                dir_add
+                0x0000000000000cf4                dir_remove
+                0x0000000000000e44                fs_mkdir
+                0x0000000000000ef4                fs_rmdir
+ .text          0x0000000000001000      0x568 file.o
+                0x0000000000001000                file_create
+                0x00000000000010b0                file_read
+                0x0000000000001210                file_write
+                0x0000000000001420                file_truncate
+                0x00000000000014e8                file_delete
+ .text          0x0000000000001568      0x858 fs.o
+                0x0000000000001568                fs_format
+                0x0000000000001714                fs_mount
+                0x0000000000001760                fs_open
+                0x0000000000001898                main
+ *(.text.*)
+
+.rodata         0x0000000000001dc0      0x63d
+ *(.rodata)
+ .rodata        0x0000000000001dc0       0x69 console.o
+ *(.rodata.*)
+ *fill*         0x0000000000001e29        0x3 
+ .rodata.str1.4
+                0x0000000000001e2c        0x3 console.o
+ *fill*         0x0000000000001e2f        0x1 
+ .rodata.str1.4
+                0x0000000000001e30      0x5cd fs.o
+                                        0x5d9 (size before relaxing)
+
+.rela.dyn       0x0000000000002400        0x0
+ .rela.init     0x0000000000002400        0x0 crt0.o
+
+.srodata
+ *(.srodata)
+ *(.srodata.*)
+
+.data           0x00000000000023fd        0x0
+ *(.data)
+ .data          0x00000000000023fd        0x0 crt0.o
+ .data          0x00000000000023fd        0x0 string.o
+ .data          0x00000000000023fd        0x0 console.o
+ .data          0x00000000000023fd        0x0 block.o
+ .data          0x00000000000023fd        0x0 inode.o
+ .data          0x00000000000023fd        0x0 dir.o
+ .data          0x00000000000023fd        0x0 file.o
+ .data          0x00000000000023fd        0x0 fs.o
+ *(.data.*)
+
+.sdata          0x0000000000002400        0x4
+ *(.sdata)
+ .sdata         0x0000000000002400        0x4 fs.o
+                0x0000000000002400                MAX_NAME_LEN
+ *(.sdata.*)
+
+.bss            0x0000000000100000      0x400
+ *(.bss)
+ .bss           0x0000000000100000        0x0 crt0.o
+ .bss           0x0000000000100000        0x0 string.o
+ .bss           0x0000000000100000        0x0 console.o
+ .bss           0x0000000000100000        0x0 block.o
+ .bss           0x0000000000100000        0x0 inode.o
+ .bss           0x0000000000100000        0x0 dir.o
+ .bss           0x0000000000100000        0x0 file.o
+ .bss           0x0000000000100000      0x400 fs.o
+                0x0000000000100000                sb
+                0x0000000000100200                block_buf
+ *(.sbss)
+ *(COMMON)
+                0x00000000001ffffc                PROVIDE (__stack_init = ((ORIGIN (ram) + LENGTH (ram)) - 0x4))
+LOAD crt0.o
+LOAD string.o
+LOAD console.o
+LOAD block.o
+LOAD inode.o
+LOAD dir.o
+LOAD file.o
+LOAD fs.o
+OUTPUT(fs elf32-littleriscv)
+
+.riscv.attributes
+                0x0000000000000000       0x21
+ .riscv.attributes
+                0x0000000000000000       0x1f crt0.o
+ .riscv.attributes
+                0x000000000000001f       0x21 string.o
+ .riscv.attributes
+                0x0000000000000040       0x21 console.o
+ .riscv.attributes
+                0x0000000000000061       0x21 block.o
+ .riscv.attributes
+                0x0000000000000082       0x21 inode.o
+ .riscv.attributes
+                0x00000000000000a3       0x21 dir.o
+ .riscv.attributes
+                0x00000000000000c4       0x21 file.o
+ .riscv.attributes
+                0x00000000000000e5       0x21 fs.o
+
+.comment        0x0000000000000000        0xf
+ .comment       0x0000000000000000        0xf string.o
+                                         0x10 (size before relaxing)
+ .comment       0x000000000000000f       0x10 console.o
+ .comment       0x000000000000000f       0x10 block.o
+ .comment       0x000000000000000f       0x10 inode.o
+ .comment       0x000000000000000f       0x10 dir.o
+ .comment       0x000000000000000f       0x10 file.o
+ .comment       0x000000000000000f       0x10 fs.o
+
+.debug_line     0x0000000000000000     0x2b9d
+ .debug_line    0x0000000000000000       0x55 crt0.o
+ .debug_line    0x0000000000000055      0x281 string.o
+ .debug_line    0x00000000000002d6      0x4c9 console.o
+ .debug_line    0x000000000000079f      0x4e8 block.o
+ .debug_line    0x0000000000000c87      0x3a7 inode.o
+ .debug_line    0x000000000000102e      0x8d7 dir.o
+ .debug_line    0x0000000000001905      0x7f6 file.o
+ .debug_line    0x00000000000020fb      0xaa2 fs.o
+
+.debug_info     0x0000000000000000     0x2909
+ .debug_info    0x0000000000000000       0x26 crt0.o
+ .debug_info    0x0000000000000026      0x1db string.o
+ .debug_info    0x0000000000000201      0x354 console.o
+ .debug_info    0x0000000000000555      0x39a block.o
+ .debug_info    0x00000000000008ef      0x471 inode.o
+ .debug_info    0x0000000000000d60      0x817 dir.o
+ .debug_info    0x0000000000001577      0x69a file.o
+ .debug_info    0x0000000000001c11      0xcf8 fs.o
+
+.debug_abbrev   0x0000000000000000      0xa8e
+ .debug_abbrev  0x0000000000000000       0x14 crt0.o
+ .debug_abbrev  0x0000000000000014       0xef string.o
+ .debug_abbrev  0x0000000000000103      0x189 console.o
+ .debug_abbrev  0x000000000000028c      0x153 block.o
+ .debug_abbrev  0x00000000000003df      0x182 inode.o
+ .debug_abbrev  0x0000000000000561      0x1e9 dir.o
+ .debug_abbrev  0x000000000000074a      0x17f file.o
+ .debug_abbrev  0x00000000000008c9      0x1c5 fs.o
+
+.debug_aranges  0x0000000000000000      0x100
+ .debug_aranges
+                0x0000000000000000       0x20 crt0.o
+ .debug_aranges
+                0x0000000000000020       0x20 string.o
+ .debug_aranges
+                0x0000000000000040       0x20 console.o
+ .debug_aranges
+                0x0000000000000060       0x20 block.o
+ .debug_aranges
+                0x0000000000000080       0x20 inode.o
+ .debug_aranges
+                0x00000000000000a0       0x20 dir.o
+ .debug_aranges
+                0x00000000000000c0       0x20 file.o
+ .debug_aranges
+                0x00000000000000e0       0x20 fs.o
+
+.debug_str      0x0000000000000000      0x474
+ .debug_str     0x0000000000000000       0x52 crt0.o
+ .debug_str     0x0000000000000052       0x9d string.o
+                                         0xec (size before relaxing)
+ .debug_str     0x00000000000000ef       0x57 console.o
+                                        0x117 (size before relaxing)
+ .debug_str     0x0000000000000146      0x115 block.o
+                                        0x1e2 (size before relaxing)
+ .debug_str     0x000000000000025b       0x4a inode.o
+                                        0x1e8 (size before relaxing)
+ .debug_str     0x00000000000002a5       0x86 dir.o
+                                        0x1ee (size before relaxing)
+ .debug_str     0x000000000000032b       0x9b file.o
+                                        0x234 (size before relaxing)
+ .debug_str     0x00000000000003c6       0xae fs.o
+                                        0x2a9 (size before relaxing)
+
+.debug_loc      0x0000000000000000     0x1785
+ .debug_loc     0x0000000000000000      0x1b6 string.o
+ .debug_loc     0x00000000000001b6      0x2b6 console.o
+ .debug_loc     0x000000000000046c      0x25d block.o
+ .debug_loc     0x00000000000006c9      0x1f7 inode.o
+ .debug_loc     0x00000000000008c0      0x4a9 dir.o
+ .debug_loc     0x0000000000000d69      0x5c8 file.o
+ .debug_loc     0x0000000000001331      0x454 fs.o
+
+.debug_frame    0x0000000000000000      0x638
+ .debug_frame   0x0000000000000000       0x60 string.o
+ .debug_frame   0x0000000000000060       0xc4 console.o
+ .debug_frame   0x0000000000000124       0xe0 block.o
+ .debug_frame   0x0000000000000204       0xdc inode.o
+ .debug_frame   0x00000000000002e0      0x14c dir.o
+ .debug_frame   0x000000000000042c      0x134 file.o
+ .debug_frame   0x0000000000000560       0xd8 fs.o
+
+.debug_ranges   0x0000000000000000      0x318
+ .debug_ranges  0x0000000000000000       0x88 console.o
+ .debug_ranges  0x0000000000000088       0x20 block.o
+ .debug_ranges  0x00000000000000a8       0x30 inode.o
+ .debug_ranges  0x00000000000000d8      0x188 dir.o
+ .debug_ranges  0x0000000000000260       0x50 file.o
+ .debug_ranges  0x00000000000002b0       0x68 fs.o

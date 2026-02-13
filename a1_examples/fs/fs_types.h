@@ -1,0 +1,84 @@
+/*
+ * Core filesystem types and constants
+ * Licensed under Creative Commons Attribution International License 4.0
+ */
+
+#ifndef FS_TYPES_H
+#define FS_TYPES_H
+
+#include "types.h"
+
+/* File system constants */
+#define BLOCK_SIZE         512       /* Size of each block in bytes */
+#define MAX_FILENAME       28        /* Maximum filename length */
+#define DIRECT_BLOCKS      26        /* Number of direct block pointers in inode */
+#define MAX_INODES         32        /* Maximum number of inodes */
+#define MAX_BLOCKS         1024      /* Maximum number of blocks */
+#define ROOT_INODE         0         /* Inode number of root directory */
+
+/* Magic number to identify our filesystem */
+#define FS_MAGIC           0x53465346  /* "FSFS" */
+
+/* File types */
+#define FT_FREE            0         /* Inode is free */
+#define FT_FILE            1         /* Regular file */
+#define FT_DIR             2         /* Directory */
+
+/* Error codes */
+#define FS_OK              0
+#define FS_ERR_IO          (-1)
+#define FS_ERR_NOT_FOUND   (-2)
+#define FS_ERR_EXISTS      (-3)
+#define FS_ERR_NO_SPACE    (-4)
+#define FS_ERR_NOT_DIR     (-5)
+#define FS_ERR_IS_DIR      (-6)
+#define FS_ERR_NOT_EMPTY   (-7)
+#define FS_ERR_INVALID     (-8)
+
+/*
+ * Superblock structure (stored in block 0)
+ * Contains metadata about the filesystem
+ */
+struct superblock {
+    uint32_t magic;            /* Magic number to identify filesystem */
+    uint32_t total_blocks;     /* Total number of blocks in filesystem */
+    uint32_t total_inodes;     /* Total number of inodes */
+    uint32_t free_blocks;      /* Number of free blocks */
+    uint32_t free_inodes;      /* Number of free inodes */
+    uint32_t bitmap_start;     /* Starting block of block bitmap */
+    uint32_t bitmap_blocks;    /* Number of blocks used by bitmap */
+    uint32_t inode_start;      /* Starting block of inode table */
+    uint32_t inode_blocks;     /* Number of blocks used by inode table */
+    uint32_t data_start;       /* Starting block of data area */
+    uint8_t  reserved[BLOCK_SIZE - 40];  /* Padding to fill block */
+};
+
+/*
+ * Inode structure
+ * Contains metadata about a file or directory
+ */
+struct inode {
+    uint32_t size;             /* File size in bytes */
+    uint8_t  type;             /* File type (FT_FREE, FT_FILE, FT_DIR) */
+    uint8_t  reserved[3];      /* Padding for alignment */
+    uint16_t blocks[DIRECT_BLOCKS];  /* Direct block pointers (16-bit indices) */
+};
+
+/* Size: 4 + 4 + 60*2 = 128 bytes per inode */
+#define INODE_SIZE         sizeof(struct inode)
+#define INODES_PER_BLOCK   (BLOCK_SIZE / INODE_SIZE)
+
+/*
+ * Directory entry structure
+ * Maps filename to inode number
+ */
+struct dirent {
+    uint32_t inode;            /* Inode number (0 = entry is free) */
+    char     name[MAX_FILENAME]; /* Filename (null-terminated) */
+};
+
+/* Size: 4 + 28 = 32 bytes per directory entry */
+#define DIRENT_SIZE        sizeof(struct dirent)
+#define DIRENTS_PER_BLOCK  (BLOCK_SIZE / DIRENT_SIZE)
+
+#endif /* FS_TYPES_H */

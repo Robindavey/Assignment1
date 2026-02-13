@@ -1,0 +1,983 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<project source="4.0.2rc01" version="1.0">
+  This file is intended to be loaded by Logisim-evolution-ucd v4.0.2rc01(https://github.com/logisim-evolution/).
+
+  <lib desc="#Wiring" name="0">
+    <tool name="Splitter">
+      <a name="bit1" val="0"/>
+      <a name="bit10" val="none"/>
+      <a name="bit11" val="none"/>
+      <a name="bit12" val="none"/>
+      <a name="bit13" val="none"/>
+      <a name="bit14" val="none"/>
+      <a name="bit15" val="none"/>
+      <a name="bit16" val="0"/>
+      <a name="bit17" val="0"/>
+      <a name="bit18" val="0"/>
+      <a name="bit19" val="0"/>
+      <a name="bit2" val="0"/>
+      <a name="bit20" val="0"/>
+      <a name="bit21" val="0"/>
+      <a name="bit22" val="0"/>
+      <a name="bit23" val="0"/>
+      <a name="bit24" val="0"/>
+      <a name="bit25" val="0"/>
+      <a name="bit26" val="0"/>
+      <a name="bit27" val="0"/>
+      <a name="bit28" val="0"/>
+      <a name="bit29" val="0"/>
+      <a name="bit3" val="0"/>
+      <a name="bit30" val="0"/>
+      <a name="bit31" val="0"/>
+      <a name="bit4" val="0"/>
+      <a name="bit5" val="0"/>
+      <a name="bit6" val="0"/>
+      <a name="bit7" val="none"/>
+      <a name="bit8" val="none"/>
+      <a name="bit9" val="none"/>
+      <a name="fanout" val="1"/>
+      <a name="incoming" val="32"/>
+    </tool>
+    <tool name="Pin">
+      <a name="appearance" val="classic"/>
+    </tool>
+  </lib>
+  <lib desc="#Gates" name="1"/>
+  <lib desc="#Plexers" name="2"/>
+  <lib desc="#Arithmetic" name="3">
+    <tool name="Comparator">
+      <a name="mode" val="unsigned"/>
+      <a name="width" val="16"/>
+    </tool>
+  </lib>
+  <lib desc="#Memory" name="4">
+    <tool name="RAM">
+      <a name="appearance" val="classic"/>
+    </tool>
+    <tool name="ROM">
+      <a name="addrWidth" val="16"/>
+      <a name="appearance" val="classic"/>
+      <a name="contents">addr/data: 16 32
+0
+</a>
+      <a name="dataWidth" val="32"/>
+    </tool>
+  </lib>
+  <lib desc="#I/O" name="5"/>
+  <lib desc="#TTL" name="6"/>
+  <lib desc="#TCL" name="7"/>
+  <lib desc="#Base" name="8"/>
+  <lib desc="#BFH-Praktika" name="9"/>
+  <lib desc="#Input/Output-Extra" name="10"/>
+  <lib desc="#riscv" name="11"/>
+  <main name="main"/>
+  <options>
+    <a name="gateUndefined" val="ignore"/>
+    <a name="simlimit" val="1000"/>
+    <a name="simrand" val="0"/>
+  </options>
+  <mappings>
+    <tool lib="8" map="Button2" name="Poke Tool"/>
+    <tool lib="8" map="Button3" name="Menu Tool"/>
+    <tool lib="8" map="Ctrl Button1" name="Menu Tool"/>
+  </mappings>
+  <toolbar>
+    <tool lib="8" name="Poke Tool"/>
+    <tool lib="8" name="Edit Tool"/>
+    <tool lib="8" name="Wiring Tool"/>
+    <tool lib="8" name="Text Tool"/>
+    <sep/>
+    <tool lib="0" name="Pin"/>
+    <tool lib="0" name="Pin">
+      <a name="facing" val="west"/>
+      <a name="type" val="output"/>
+    </tool>
+    <sep/>
+    <tool lib="1" name="NOT Gate"/>
+    <tool lib="1" name="AND Gate"/>
+    <tool lib="1" name="OR Gate"/>
+    <tool lib="1" name="XOR Gate"/>
+    <tool lib="1" name="NAND Gate"/>
+    <tool lib="1" name="NOR Gate"/>
+    <sep/>
+    <tool lib="4" name="D Flip-Flop"/>
+    <tool lib="4" name="Register"/>
+  </toolbar>
+  <circuit name="main">
+    <a name="appearance" val="logisim_evolution"/>
+    <a name="circuit" val="main"/>
+    <a name="circuitnamedboxfixedsize" val="true"/>
+    <a name="simulationFrequency" val="8192.0"/>
+    <comp lib="0" loc="(110,170)" name="Tunnel">
+      <a name="facing" val="east"/>
+      <a name="label" val="Address"/>
+      <a name="width" val="32"/>
+    </comp>
+    <comp lib="0" loc="(120,210)" name="Constant">
+      <a name="value" val="0xffff000c"/>
+      <a name="width" val="32"/>
+    </comp>
+    <comp lib="0" loc="(130,730)" name="Tunnel">
+      <a name="facing" val="east"/>
+      <a name="label" val="TimerIntReq"/>
+    </comp>
+    <comp lib="0" loc="(140,130)" name="Splitter">
+      <a name="appear" val="center"/>
+      <a name="bit1" val="0"/>
+      <a name="bit10" val="none"/>
+      <a name="bit11" val="none"/>
+      <a name="bit12" val="none"/>
+      <a name="bit13" val="none"/>
+      <a name="bit14" val="none"/>
+      <a name="bit15" val="none"/>
+      <a name="bit16" val="none"/>
+      <a name="bit17" val="none"/>
+      <a name="bit18" val="none"/>
+      <a name="bit19" val="none"/>
+      <a name="bit2" val="0"/>
+      <a name="bit20" val="none"/>
+      <a name="bit21" val="none"/>
+      <a name="bit22" val="none"/>
+      <a name="bit23" val="none"/>
+      <a name="bit24" val="none"/>
+      <a name="bit25" val="none"/>
+      <a name="bit26" val="none"/>
+      <a name="bit27" val="none"/>
+      <a name="bit28" val="none"/>
+      <a name="bit29" val="none"/>
+      <a name="bit3" val="0"/>
+      <a name="bit30" val="none"/>
+      <a name="bit31" val="none"/>
+      <a name="bit4" val="0"/>
+      <a name="bit5" val="0"/>
+      <a name="bit6" val="0"/>
+      <a name="bit7" val="none"/>
+      <a name="bit8" val="none"/>
+      <a name="bit9" val="none"/>
+      <a name="fanout" val="1"/>
+      <a name="incoming" val="32"/>
+    </comp>
+    <comp lib="0" loc="(140,130)" name="Tunnel">
+      <a name="facing" val="east"/>
+      <a name="label" val="Data"/>
+      <a name="width" val="32"/>
+    </comp>
+    <comp lib="0" loc="(140,780)" name="Tunnel">
+      <a name="facing" val="east"/>
+      <a name="label" val="ExternalIntReq"/>
+    </comp>
+    <comp lib="0" loc="(140,810)" name="Tunnel">
+      <a name="facing" val="east"/>
+      <a name="label" val="BusReq"/>
+    </comp>
+    <comp lib="0" loc="(150,580)" name="Clock">
+      <a name="appearance" val="NewPins"/>
+    </comp>
+    <comp lib="0" loc="(170,240)" name="Tunnel">
+      <a name="facing" val="east"/>
+      <a name="label" val="MemWrite"/>
+    </comp>
+    <comp lib="0" loc="(210,150)" name="Clock">
+      <a name="appearance" val="classic"/>
+    </comp>
+    <comp lib="0" loc="(290,300)" name="Tunnel">
+      <a name="facing" val="east"/>
+      <a name="label" val="Address"/>
+      <a name="width" val="32"/>
+    </comp>
+    <comp lib="0" loc="(300,330)" name="Constant">
+      <a name="value" val="0xffff0008"/>
+      <a name="width" val="32"/>
+    </comp>
+    <comp lib="0" loc="(350,360)" name="Tunnel">
+      <a name="facing" val="east"/>
+      <a name="label" val="MemRead"/>
+    </comp>
+    <comp lib="0" loc="(410,500)" name="Pull Resistor">
+      <a name="facing" val="east"/>
+    </comp>
+    <comp lib="0" loc="(410,530)" name="Pull Resistor">
+      <a name="facing" val="east"/>
+    </comp>
+    <comp lib="0" loc="(420,270)" name="Clock">
+      <a name="appearance" val="classic"/>
+    </comp>
+    <comp lib="0" loc="(460,380)" name="Tunnel">
+      <a name="facing" val="east"/>
+      <a name="label" val="Address"/>
+      <a name="width" val="32"/>
+    </comp>
+    <comp lib="0" loc="(470,410)" name="Constant">
+      <a name="value" val="0xffff0004"/>
+      <a name="width" val="32"/>
+    </comp>
+    <comp lib="0" loc="(510,1030)" name="Splitter">
+      <a name="appear" val="right"/>
+      <a name="bit0" val="none"/>
+      <a name="bit1" val="none"/>
+      <a name="bit10" val="1"/>
+      <a name="bit11" val="1"/>
+      <a name="bit12" val="1"/>
+      <a name="bit13" val="1"/>
+      <a name="bit14" val="1"/>
+      <a name="bit15" val="1"/>
+      <a name="bit16" val="1"/>
+      <a name="bit17" val="1"/>
+      <a name="bit18" val="1"/>
+      <a name="bit19" val="1"/>
+      <a name="bit2" val="0"/>
+      <a name="bit20" val="1"/>
+      <a name="bit21" val="1"/>
+      <a name="bit22" val="1"/>
+      <a name="bit23" val="1"/>
+      <a name="bit24" val="1"/>
+      <a name="bit25" val="1"/>
+      <a name="bit26" val="1"/>
+      <a name="bit27" val="1"/>
+      <a name="bit28" val="1"/>
+      <a name="bit29" val="1"/>
+      <a name="bit3" val="0"/>
+      <a name="bit30" val="1"/>
+      <a name="bit31" val="1"/>
+      <a name="bit4" val="0"/>
+      <a name="bit5" val="none"/>
+      <a name="bit6" val="none"/>
+      <a name="bit7" val="none"/>
+      <a name="bit8" val="1"/>
+      <a name="bit9" val="1"/>
+      <a name="incoming" val="32"/>
+    </comp>
+    <comp lib="0" loc="(510,500)" name="Tunnel">
+      <a name="label" val="MemWrite"/>
+    </comp>
+    <comp lib="0" loc="(510,530)" name="Tunnel">
+      <a name="label" val="MemRead"/>
+    </comp>
+    <comp lib="0" loc="(510,560)" name="Tunnel">
+      <a name="label" val="Address"/>
+      <a name="width" val="32"/>
+    </comp>
+    <comp lib="0" loc="(510,590)" name="Tunnel">
+      <a name="label" val="Data"/>
+      <a name="width" val="32"/>
+    </comp>
+    <comp lib="0" loc="(510,840)" name="Splitter">
+      <a name="appear" val="center"/>
+      <a name="bit0" val="none"/>
+      <a name="bit1" val="none"/>
+      <a name="bit10" val="0"/>
+      <a name="bit11" val="0"/>
+      <a name="bit12" val="0"/>
+      <a name="bit13" val="0"/>
+      <a name="bit14" val="0"/>
+      <a name="bit15" val="0"/>
+      <a name="bit16" val="0"/>
+      <a name="bit17" val="0"/>
+      <a name="bit18" val="0"/>
+      <a name="bit19" val="0"/>
+      <a name="bit2" val="0"/>
+      <a name="bit20" val="1"/>
+      <a name="bit21" val="1"/>
+      <a name="bit22" val="1"/>
+      <a name="bit23" val="1"/>
+      <a name="bit24" val="1"/>
+      <a name="bit25" val="1"/>
+      <a name="bit26" val="1"/>
+      <a name="bit27" val="1"/>
+      <a name="bit28" val="1"/>
+      <a name="bit29" val="1"/>
+      <a name="bit3" val="0"/>
+      <a name="bit30" val="1"/>
+      <a name="bit31" val="1"/>
+      <a name="bit4" val="0"/>
+      <a name="bit5" val="0"/>
+      <a name="bit6" val="0"/>
+      <a name="bit7" val="0"/>
+      <a name="bit8" val="0"/>
+      <a name="bit9" val="0"/>
+      <a name="incoming" val="32"/>
+    </comp>
+    <comp lib="0" loc="(520,440)" name="Tunnel">
+      <a name="facing" val="east"/>
+      <a name="label" val="MemRead"/>
+    </comp>
+    <comp lib="0" loc="(520,670)" name="Splitter">
+      <a name="appear" val="center"/>
+      <a name="bit0" val="none"/>
+      <a name="bit1" val="none"/>
+      <a name="bit10" val="0"/>
+      <a name="bit11" val="0"/>
+      <a name="bit12" val="0"/>
+      <a name="bit13" val="0"/>
+      <a name="bit14" val="0"/>
+      <a name="bit15" val="0"/>
+      <a name="bit16" val="1"/>
+      <a name="bit17" val="1"/>
+      <a name="bit18" val="1"/>
+      <a name="bit19" val="1"/>
+      <a name="bit2" val="0"/>
+      <a name="bit20" val="1"/>
+      <a name="bit21" val="1"/>
+      <a name="bit22" val="1"/>
+      <a name="bit23" val="1"/>
+      <a name="bit24" val="1"/>
+      <a name="bit25" val="1"/>
+      <a name="bit26" val="1"/>
+      <a name="bit27" val="1"/>
+      <a name="bit28" val="1"/>
+      <a name="bit29" val="1"/>
+      <a name="bit3" val="0"/>
+      <a name="bit30" val="1"/>
+      <a name="bit31" val="1"/>
+      <a name="bit4" val="0"/>
+      <a name="bit5" val="0"/>
+      <a name="bit6" val="0"/>
+      <a name="bit7" val="0"/>
+      <a name="bit8" val="0"/>
+      <a name="bit9" val="0"/>
+      <a name="incoming" val="32"/>
+    </comp>
+    <comp lib="0" loc="(540,1070)" name="Constant">
+      <a name="value" val="0x2000"/>
+      <a name="width" val="24"/>
+    </comp>
+    <comp lib="0" loc="(540,860)" name="Constant">
+      <a name="width" val="12"/>
+    </comp>
+    <comp lib="0" loc="(550,690)" name="Constant">
+      <a name="value" val="0x0"/>
+      <a name="width" val="16"/>
+    </comp>
+    <comp lib="0" loc="(630,300)" name="Bit Extender">
+      <a name="in_width" val="7"/>
+      <a name="out_width" val="32"/>
+      <a name="type" val="zero"/>
+    </comp>
+    <comp lib="0" loc="(630,380)" name="Bit Extender">
+      <a name="in_width" val="1"/>
+      <a name="out_width" val="32"/>
+      <a name="type" val="zero"/>
+    </comp>
+    <comp lib="0" loc="(700,330)" name="Tunnel">
+      <a name="label" val="Data"/>
+      <a name="width" val="32"/>
+    </comp>
+    <comp lib="0" loc="(740,930)" name="Clock">
+      <a name="appearance" val="NewPins"/>
+    </comp>
+    <comp lib="0" loc="(760,1280)" name="Clock">
+      <a name="appearance" val="NewPins"/>
+    </comp>
+    <comp lib="0" loc="(800,510)" name="Tunnel">
+      <a name="facing" val="east"/>
+      <a name="label" val="Address"/>
+      <a name="width" val="32"/>
+    </comp>
+    <comp lib="0" loc="(800,540)" name="Tunnel">
+      <a name="facing" val="east"/>
+      <a name="label" val="MemRead"/>
+    </comp>
+    <comp lib="0" loc="(800,570)" name="Tunnel">
+      <a name="facing" val="east"/>
+      <a name="label" val="MemWrite"/>
+    </comp>
+    <comp lib="0" loc="(930,520)" name="Tunnel">
+      <a name="label" val="Data"/>
+      <a name="width" val="32"/>
+    </comp>
+    <comp lib="0" loc="(930,560)" name="Tunnel">
+      <a name="label" val="TimerIntReq"/>
+    </comp>
+    <comp lib="0" loc="(990,1170)" name="Tunnel">
+      <a name="label" val="MemRead"/>
+    </comp>
+    <comp lib="0" loc="(990,1200)" name="Tunnel">
+      <a name="label" val="MemWrite"/>
+    </comp>
+    <comp lib="0" loc="(990,1230)" name="Tunnel">
+      <a name="label" val="Address"/>
+      <a name="width" val="32"/>
+    </comp>
+    <comp lib="0" loc="(990,1260)" name="Tunnel">
+      <a name="label" val="BusReq"/>
+    </comp>
+    <comp lib="1" loc="(1030,700)" name="Controlled Buffer">
+      <a name="width" val="32"/>
+    </comp>
+    <comp lib="1" loc="(220,220)" name="AND Gate">
+      <a name="size" val="30"/>
+    </comp>
+    <comp lib="1" loc="(400,340)" name="AND Gate">
+      <a name="size" val="30"/>
+    </comp>
+    <comp lib="1" loc="(570,420)" name="AND Gate">
+      <a name="size" val="30"/>
+    </comp>
+    <comp lib="1" loc="(640,1080)" name="AND Gate">
+      <a name="size" val="30"/>
+    </comp>
+    <comp lib="1" loc="(640,1120)" name="AND Gate">
+      <a name="size" val="30"/>
+    </comp>
+    <comp lib="1" loc="(640,870)" name="AND Gate">
+      <a name="size" val="30"/>
+    </comp>
+    <comp lib="1" loc="(640,910)" name="AND Gate">
+      <a name="size" val="30"/>
+    </comp>
+    <comp lib="1" loc="(650,700)" name="AND Gate">
+      <a name="size" val="30"/>
+    </comp>
+    <comp lib="1" loc="(670,300)" name="Controlled Buffer">
+      <a name="width" val="32"/>
+    </comp>
+    <comp lib="1" loc="(670,380)" name="Controlled Buffer">
+      <a name="width" val="32"/>
+    </comp>
+    <comp lib="11" loc="(220,590)" name="RV32IM CPU">
+      <a name="hexRegisters" val="true"/>
+    </comp>
+    <comp lib="11" loc="(830,1080)" name="Block Storage"/>
+    <comp lib="11" loc="(860,540)" name="Timer"/>
+    <comp lib="3" loc="(170,200)" name="Comparator">
+      <a name="width" val="32"/>
+    </comp>
+    <comp lib="3" loc="(350,320)" name="Comparator">
+      <a name="width" val="32"/>
+    </comp>
+    <comp lib="3" loc="(520,400)" name="Comparator">
+      <a name="width" val="32"/>
+    </comp>
+    <comp lib="3" loc="(590,1060)" name="Comparator">
+      <a name="mode" val="unsigned"/>
+      <a name="width" val="24"/>
+    </comp>
+    <comp lib="3" loc="(590,850)" name="Comparator">
+      <a name="mode" val="unsigned"/>
+      <a name="width" val="12"/>
+    </comp>
+    <comp lib="3" loc="(600,680)" name="Comparator">
+      <a name="mode" val="unsigned"/>
+      <a name="width" val="16"/>
+    </comp>
+    <comp lib="4" loc="(750,640)" name="ROM">
+      <a name="addrWidth" val="14"/>
+      <a name="appearance" val="classic"/>
+      <a name="contents">addr/data: 14 32
+200117 ffc10113 513 593 613 221010ef 6f 50713
+54783 78e63 513 150513 a707b3 7c783 fe079ae3 8067
+513 8067 54783 78e63 5c703 f71a63 150513 158593
+54783 fe0796e3 5c503 40a78533 8067 158593 150513 fff5c783
+fef50fa3 fe0798e3 8067 60a63 c50633 150513 feb50fa3 fea61ce3
+8067 60e63 c50633 158593 150513 fff5c783 fef50fa3 fea618e3
+8067 ffff07b7 a7a623 8067 54783 78e63 ffff0737 c70713
+150513 f72023 54783 fe079ae3 8067 6050e63 ff010113 713
+410893 ccccd5b7 ccd58593 900813 170713 e88633 2b536b3 36d693
+269793 d787b3 179793 40f507b3 3078793 fef60fa3 50793 68513
+fcf868e3 2e05263 410613 e607b3 ffff06b7 c68693 fff7c703 e6a023
+fff78793 fef61ae3 1010113 8067 ffff07b7 3000713 e7a623 8067
+ff010113 112623 54a63 f69ff0ef c12083 1010113 8067 ffff07b7
+2d00713 e7a623 40a00533 fe1ff06f ff010113 112623 812423 50413
+2517 e4850513 f09ff0ef 693 1c00713 2517 e2050513 ffff0637
+c60613 ffc00593 1c0006f f507b3 7c783 f62023 ffc70713 2b70263
+100693 e457b3 f7f793 f6e6b3 fc069ee3 fc070ce3 ffc70713 fe9ff06f
+c12083 812403 1010113 8067 fb010113 2112623 2b12a23 2c12c23
+2d12e23 4e12023 4f12223 5012423 5112623 3410793 f12623 54783
+16078c63 2812423 2912223 3212023 1312e23 1412c23 1512a23 1612823
+2500413 ffff04b7 c48493 7800913 6200993 1500a93 2a17 d04a0a13
+c80006f 10078c63 2500713 8e79863 ffff07b7 2500713 e7a623 a00006f
+c12783 478713 e12623 7a503 e01ff0ef 880006f c12783 478713
+e12623 7a503 e99ff0ef 700006f c12783 478713 e12623 7a503
+df5ff0ef 580006f c12783 478713 e12623 7a503 e99ff0ef 400006f
+c12783 478713 e12623 7a703 ffff07b7 e7a623 240006f ffff07b7
+2500713 e7a623 154703 e7a623 c0006f f4a023 50b13 1b0513
+1b4783 2078c63 fe8796e3 150b13 154783 fcf964e3 f2f9f6e3 f9d78793
+ff7f713 faeaece3 271793 14787b3 7a783 14787b3 78067 2812403
+2412483 2012903 1c12983 1812a03 1412a83 1012b03 200006f 2812403
+2412483 2012903 1c12983 1812a03 1412a83 1012b03 2c12083 5010113
+8067 2007b7 b7a223 a7a423 100713 e7a023 c78713 100693
+72783 fed78ee3 2007b7 c7a503 ffd50513 153513 40a00533 8067
+2007b7 b7a223 a7a423 200713 e7a023 c78713 100693 72783
+fed78ee3 2007b7 c7a503 ffd50513 153513 40a00533 8067 ff010113
+112623 812423 912223 1451793 177d413 757493 c55513 100597
+d8458593 100797 b907a783 f50533 f55ff0ef 2051863 100797 d6878793
+8787b3 7c503 40955533 157513 c12083 812403 412483 1010113
+8067 fff00513 fe9ff06f fe010113 112e23 812c23 912a23 1212823
+1312623 58993 c55913 100797 b287a783 f90933 1451493 757413
+100597 d0058593 90513 ed9ff0ef 8051263 174d493 4098c63 100797
+ce478793 9787b3 100713 871733 7c783 e7e7b3 ff7f793 100597
+cc458593 9584b3 f48023 90513 ed1ff0ef 1c12083 1812403 1412483
+1012903 c12983 2010113 8067 100793 8797b3 fff7c793 100717
+c8470713 970733 74703 e7f7b3 fadff06f fff00513 fbdff06f 100797
+a707a783 c078063 ff010113 112623 812423 100797 a4c78793 247a403
+47a783 af47463 912223 100497 a3448493 40513 e85ff0ef 2050463
+140413 44a783 fef466e3 ffc00513 412483 c12083 812403 1010113
+8067 100593 40513 ec1ff0ef 6051263 100597 9ec58593 c5a783
+fff78793 f5a623 df9ff0ef 4051a63 20000613 593 100517 bc850513
+a4dff0ef 100597 bbc58593 40513 dd1ff0ef 2051c63 40513 412483
+f95ff06f ffc00513 8067 ffc00513 f85ff06f fff00513 412483 f79ff06f
+fff00513 412483 f6dff06f fff00513 412483 f61ff06f 100797 98c7a783
+4f56463 100797 9607a783 4f57263 ff010113 112623 593 e11ff0ef
+2051c63 100597 93c58593 c5a783 178793 f5a623 d49ff0ef c12083
+1010113 8067 ff800513 8067 ff800513 8067 fff00513 fe1ff06f
+ff010113 112623 912223 100797 8fc7a783 6f57c63 812423 1212023
+58913 757713 471793 40e787b3 279413 355513 100597 ac858593
+100797 8dc7a783 f50533 c99ff0ef 50493 4051063 3c00613 100597
+aa458593 8585b3 90513 939ff0ef 812403 12903 48513 c12083
+412483 1010113 8067 ff800493 fe9ff06f fff00493 812403 12903
+fd9ff06f 100797 8647a783 8f57a63 fe010113 112e23 812c23 912a23
+1212823 58913 355493 100797 8507a783 f484b3 757513 451793
+40a787b3 279413 100597 a1858593 48513 bf1ff0ef 4051863 1312623
+100997 a0098993 3c00613 90593 898533 891ff0ef 98593 48513
+c01ff0ef c12983 1c12083 1812403 1412483 1012903 2010113 8067
+ff800513 8067 fff00513 fddff06f ff797 7c07a783 a078463 ff797
+7ac7a783 a078263 fb010113 4112623 4812423 4912223 5212023 413
+410493 ff917 77c90913 48593 40513 e6dff0ef 6051c63 814783
+78c63 140413 892783 fef460e3 ffc00513 600006f 410493 3c00613
+593 48513 fc4ff0ef 48593 40513 ed1ff0ef 4051a63 ff597
+72458593 105a783 fff78793 f5a823 b31ff0ef 4051063 40513 180006f
+ffc00513 8067 ffc00513 8067 fff00513 4c12083 4812403 4412483
+4012903 5010113 8067 fff00513 fe5ff06f fff00513 fddff06f fb010113
+4112623 5212023 50913 410593 db1ff0ef 8051463 4812423 4912223
+c10413 4010493 c0006f 240413 940a63 45503 fe050ae3 d1dff0ef
+fedff06f 410413 3c00613 593 40513 ef8ff0ef 10423 40593
+90513 e01ff0ef 2051e63 ff597 65458593 105a783 178793 f5a823
+a61ff0ef 4812403 4412483 4c12083 4012903 5010113 8067 fff00513
+fedff06f fff00513 4812403 4412483 fddff06f f9010113 6112623 5612823
+5812423 58b13 60c13 410593 cf1ff0ef 10051863 814703 200793
+10f71663 6812423 6912223 7212023 5312e23 5412c23 5512a23 5712623
+5912223 412a03 5a5a13 c10993 4010b93 493 ffc97 7a8c8c93
+100a97 9a4a8a93 700006f 148493 2040413 5540e63 49a0a63 ffc42903
+fe0906e3 b0593 40513 dbcff0ef fc051ee3 12c2023 6812403 6412483
+6012903 5c12983 5812a03 5412a83 4c12b83 4412c83 6c12083 5012b03
+4812c03 7010113 8067 a0493 298993 9798463 344f263 9d503
+fe0508e3 c8593 8fdff0ef 4051463 ff417 71440413 f85ff06f ffe00513
+6812403 6412483 6012903 5c12983 5812a03 5412a83 4c12b83 4412c83
+f99ff06f fff00513 f91ff06f ffb00513 f89ff06f fff00513 6812403 6412483
+6012903 5c12983 5812a03 5412a83 4c12b83 4412c83 f61ff06f ffe00513
+6812403 6412483 6012903 5c12983 5812a03 5412a83 4c12b83 4412c83
+f39ff06f f9010113 6112623 6812423 5612823 5712623 5812423 50b93
+58b13 60c13 410593 b55ff0ef 20051a63 5312e23 50993 814703
+200793 20f71463 10613 b0593 b8513 e21ff0ef 20050063 b0513
+c3cff0ef 1b00793 1ea7ce63 6912223 7212023 5412c23 5512a23 5912223
+c10a13 a0493 98413 ffc97 5f4c8c93 ff917 7ec90913 1a00a93
+940006f 1852023 b0593 450513 c44ff0ef 141413 4040793 278433
+ff597 5c058593 fcc45503 fd4ff0ef 1c051063 412783 2078793 f12223
+410593 b8513 b3dff0ef 50413 6412483 6012903 5c12983 5812a03
+5412a83 4412c83 40513 6c12083 6812403 5012b03 4c12b83 4812c03
+7010113 8067 140413 248493 3540a63 4d503 fe0508e3 c8593
+f24ff0ef 12051663 ff517 53850513 52703 f40708e3 2050513 ff251ae3
+fc9ff06f 1a00713 a5783 2078863 198993 2a0a13 fee998e3 ffc00413
+6412483 6012903 5c12983 5812a03 5412a83 4412c83 f71ff06f 881ff0ef
+50413 14054663 199793 4078793 2787b3 fca79623 ff597 4c858593
+ea4ff0ef e051663 ff497 4b848493 1848023 8c5793 f480a3 10c5793
+f48123 18c5c13 18481a3 b0593 ff517 49450513 afcff0ef 48593
+40513 e9cff0ef c051463 412783 2078793 f12223 410593 b8513
+a05ff0ef 50413 6412483 6012903 5c12983 5812a03 5412a83 4412c83
+ec9ff06f fff00413 ec1ff06f ffb00413 5c12983 eb5ff06f ffd00413 5c12983
+ea9ff06f ff800413 5c12983 e9dff06f fff00413 6412483 6012903 5c12983
+5812a03 5412a83 4412c83 e7dff06f fff00413 6412483 6012903 5c12983
+5812a03 5412a83 4412c83 e5dff06f fff00413 6412483 6012903 5c12983
+5812a03 5412a83 4412c83 e3dff06f fff00413 6412483 6012903 5c12983
+5812a03 5412a83 4412c83 e1dff06f 6412483 6012903 5c12983 5812a03
+5412a83 4412c83 e01ff06f f9010113 6112623 5412c23 5612823 50b13
+58a13 410593 859ff0ef 12051063 6912223 50493 814703 200793
+10f71a63 6812423 7212023 5312e23 5512a23 5712623 c10913 ffb97
+324b8b93 ff997 51c98993 1a00a93 9c0006f 2040413 9340463 42783
+fe078ae3 a0593 440513 93cff0ef fe0512e3 42023 40223 149493
+4048793 2784b3 ff597 2d858593 fcc4d503 cecff0ef c051463 412783
+fe078793 f12223 410593 b0513 855ff0ef 6812403 6412483 6012903
+5c12983 5412a83 4c12b83 6c12083 5812a03 5012b03 7010113 8067
+148493 290913 3548263 95503 fe0508e3 b8593 c4cff0ef 4051263
+ff417 26040413 f55ff06f ffe00513 6812403 6412483 6012903 5c12983
+5412a83 4c12b83 fa5ff06f fff00513 f9dff06f ffb00513 6412483 f91ff06f
+fff00513 6812403 6412483 6012903 5c12983 5412a83 4c12b83 f71ff06f
+fff00513 6812403 6412483 6012903 5c12983 5412a83 4c12b83 f51ff06f
+fa010113 4112e23 4812c23 4912a23 5212823 50493 58913 815ff0ef
+50413 4054a63 5312623 410993 3c00613 593 98513 830ff0ef
+200793 f10423 12223 98593 40513 f30ff0ef 2051e63 40613
+90593 48513 afdff0ef 50493 2051c63 4c12983 40513 5c12083
+5812403 5412483 5012903 6010113 8067 40513 885ff0ef fff00413
+4c12983 fd5ff06f 40513 871ff0ef 48413 4c12983 fc1ff06f f6010113
+8112e23 9212823 9312623 50993 58913 7c10613 8fdff0ef 50c63
+9c12083 9012903 8c12983 a010113 8067 9512223 7c12a83 4010593
+a8513 ddcff0ef a051663 4414703 200793 af71663 410593 a8513
+dc0ff0ef 50793 ff900513 e079263 8812c23 8912a23 9412423 9612023
+c10413 4010a13 ffb17 98b0b13 ff497 29048493 c0006f 240413
+7440663 45503 fe050ae3 b0593 a54ff0ef 8051063 ff797 6878793
+7a703 6071863 2078793 fe979ae3 fcdff06f a8513 f84ff0ef 9812403
+9412483 8812a03 8412a83 8012b03 f31ff06f fff00513 8412a83 f25ff06f
+ffb00513 8412a83 f19ff06f 90593 98513 c99ff0ef fa050ee3 9812403
+9412483 8812a03 8412a83 8012b03 ef1ff06f ff900513 9812403 9412483
+8812a03 8412a83 8012b03 ed5ff06f 8412a83 ecdff06f fa010113 4112e23
+4812c23 4912a23 5212823 50493 58913 dfcff0ef 50413 4054a63
+5312623 410993 3c00613 593 98513 e19fe0ef 100793 f10423
+12223 98593 40513 d18ff0ef 2051e63 40613 90593 48513
+8e5ff0ef 50493 2051c63 4c12983 40513 5c12083 5812403 5412483
+5012903 6010113 8067 40513 e6cff0ef fff00413 4c12983 fd5ff06f
+40513 e58ff0ef 48413 4c12983 fc1ff06f f9010113 6112623 6912223
+7212023 5312e23 58493 60993 68913 410593 be8ff0ef 14051a63
+814703 100793 14f71863 412783 10f4f663 5412c23 1248733 4e7f063
+6812423 5512a23 5612823 5712623 5812423 5912223 40978933 a13
+20000c13 3bb7 3ffb8b93 c10c93 ffb17 e90b0b13 680006f 8090c63
+6812423 5512a23 5612823 5712623 5812423 5912223 fc5ff06f 89be063
+179793 19787b3 7d503 a050463 b0593 830ff0ef c051463 40613
+16a85b3 98513 cddfe0ef 8989b3 8484b3 40890933 8a0a33 90e63
+94d793 1ff4fa93 415c0433 fa8978e3 90413 fa9ff06f 6812403 5412a83
+5012b03 4c12b83 4812c03 4412c83 240006f 90a13 1c0006f 6812403
+5412a83 5012b03 4c12b83 4812c03 4412c83 a0513 5812a03 6c12083
+6412483 6012903 5c12983 7010113 8067 6812403 5412a83 5012b03
+4c12b83 4812c03 4412c83 fc9ff06f fff00513 fc9ff06f ffa00513 fc1ff06f
+fff00513 6812403 5812a03 5412a83 5012b03 4c12b83 4812c03 4412c83
+f9dff06f f7010113 8112623 9212023 7312e23 7512a23 7912223 a12623
+58913 60a93 68993 1410593 a30ff0ef 1c051263 1814703 100793
+1cf71063 7812423 14098463 8812423 8912223 7412c23 7612823 7712623
+7a12023 5b12e23 c13 20000d13 3db7 3ffd8d93 1c10b13 ffb97
+ce4b8b93 b80006f 874ff0ef 50c93 54a63 149793 16787b3 a79023
+c40006f 1412783 127f463 1212a23 1410593 c12503 a4cff0ef 1a0c0463
+c0c93 8812403 8412483 7812a03 7012b03 6c12b83 6812c03 6012d03
+5c12d83 f40006f 149793 16787b3 b8593 7d503 e4dfe0ef 10051663
+40613 a8593 17a0533 af9fe0ef 149493 16484b3 b8593 4d503
+e61fe0ef 10051663 8a8ab3 890933 408989b3 8c0c33 2098c63 995493
+1ff97a13 414d0433 89f463 98413 52de463 149793 16787b3 7d783
+f20784e3 f80a12e3 f9a410e3 f95ff06f 8812403 8412483 7812a03 7012b03
+6c12b83 6012d03 5c12d83 280006f 98c13 200006f 8812403 8412483
+7812a03 7012b03 6c12b83 6012d03 5c12d83 1412783 127f463 1212a23
+1410593 c12503 93cff0ef 8051663 c0c93 6812c03 c8513 8c12083
+8012903 7c12983 7412a83 6412c83 9010113 8067 fff00c93 fddff06f
+ffa00c93 fd5ff06f fff00c93 8812403 8412483 7812a03 7012b03 6c12b83
+6812c03 6012d03 5c12d83 fadff06f fff00c93 8812403 8412483 7812a03
+7012b03 6c12b83 6812c03 6012d03 5c12d83 f85ff06f fff00c93 6812c03
+f79ff06f 8812403 8412483 7812a03 7012b03 6c12b83 6812c03 6012d03
+5c12d83 f55ff06f fa010113 4112e23 5212823 5312623 50993 58913
+410593 fbdfe0ef 8051663 814703 100793 8f71463 1ff90693 96d793
+3737 3ff70713 4d76463 4812c23 4912a23 478793 179793 410413
+f40433 4010493 c0006f 240413 940c63 45503 fe050ae3 efdfe0ef
+41023 fe9ff06f 5812403 5412483 1212223 410593 98513 fe9fe0ef
+5c12083 5012903 4c12983 6010113 8067 fff00513 fe9ff06f ffa00513
+fe1ff06f fb010113 4112623 4812423 4912223 50413 58493 3c10613
+9f4ff0ef 50c63 4c12083 4812403 4412483 5010113 8067 10593
+3c12503 eddfe0ef 2051663 414703 100793 2f71463 48593 40513
+e4cff0ef fc0512e3 3c12503 8f0ff0ef fb9ff06f fff00513 fb1ff06f ffa00513
+fa9ff06f ff050713 3f000793 14e7ea63 fa010113 4112e23 4812c23 4912a23
+50493 fe417 77c40413 20000613 593 40513 ff4fe0ef 534657b7
+34678793 f42023 942223 2000793 f42423 ffa48493 942623 1f00793
+f42823 100793 f42a23 f42c23 200793 f42e23 400793 2f42023
+600793 2f42223 40593 513 b31fe0ef c051a63 ff497 90848493
+20000613 593 48513 f80fe0ef 20044783 3f7e793 20f40023 48593
+1442503 afdfe0ef a051463 5212823 5312623 20000613 593 48513
+f4cfe0ef 413 fe917 6b890913 400993 1c92503 48593 a40533
+ac1fe0ef 6051a63 140413 ff3414e3 410413 3c00613 593 40513
+f0cfe0ef 200793 f10423 12223 40593 513 e0dfe0ef a03533
+40a00533 5012903 4c12983 5c12083 5812403 5412483 6010113 8067
+ff800513 8067 fff00513 fe1ff06f fff00513 fd9ff06f fff00513 5012903
+4c12983 fc9ff06f ff010113 112623 fe597 61058593 513 9e9fe0ef
+2051263 fe717 5fc72703 534657b7 34678793 f71c63 c12083 1010113
+8067 fff00513 ff1ff06f ff800513 fe9ff06f f9010113 6112623 6812423
+517 5cc50513 fe8fe0ef 517 5f050513 fdcfe0ef 10000513 e09ff0ef
+36051463 517 62c50513 fc4fe0ef fe417 59040413 1842603 1442583
+517 62c50513 fa8fe0ef 2042603 1c42583 517 64450513 f94fe0ef
+2442583 517 66450513 f84fe0ef 1042603 c42583 517 67050513
+f70fe0ef 517 68850513 f64fe0ef 517 69050513 f58fe0ef f0dff0ef
+50413 30051663 fe597 5185a583 517 6b050513 f38fe0ef 517
+6c450513 f2cfe0ef 597 6e858593 513 f24ff0ef 50413 2e054463
+5312e23 50593 517 6fc50513 f00fe0ef 597 71058593 517
+71c50513 eecfe0ef 40993 1200693 617 6f460613 593 40513
+945ff0ef 50413 2a054863 50593 517 72c50513 eb8fe0ef 517
+73450513 eacfe0ef 597 75058593 513 c8cff0ef 50413 28054a63
+6912223 5412c23 50593 517 75c50513 e7cfe0ef 517 77450513
+e70fe0ef 597 79058593 40513 e68ff0ef 50493 26054863 7212023
+5512a23 50593 517 63c50513 e40fe0ef 517 76c50513 e34fe0ef
+2700693 617 77c60613 593 48513 891ff0ef 50913 24054863
+50593 517 67850513 e04fe0ef 517 77850513 df8fe0ef 1010913
+4000613 593 90513 c40fe0ef 1200693 90613 593 98513
+e94ff0ef 50913 22054863 1010613 50593 517 78050513 db4fe0ef
+517 78c50513 da8fe0ef c10613 597 64858593 513 d59fe0ef
+50913 22051063 c12583 517 7b450513 d7cfe0ef c12603 22c41a63
+517 7e450513 d68fe0ef 810613 597 68458593 c12503 d19fe0ef
+50413 22051c63 812583 517 77450513 d3cfe0ef 812603 24c49463
+517 7d050513 d28fe0ef 1010493 4000613 593 48513 b70fe0ef
+2700693 48613 593 812503 dc4ff0ef 50493 22054c63 1010613
+50593 517 6b050513 ce4fe0ef 517 79c50513 cd8fe0ef fe497
+2a448493 44a583 517 7a450513 cc0fe0ef c4a583 517 7a850513
+cb0fe0ef 84a583 517 7ac50513 ca0fe0ef 104a583 517 7b050513
+c90fe0ef 517 7b850513 c84fe0ef 6412483 6012903 5c12983 5812a03
+5412a83 180006f 50413 50593 517 29850513 c58fe0ef 40513
+6c12083 6812403 7010113 8067 50593 517 38450513 c34fe0ef
+fddff06f 50593 517 3f450513 c20fe0ef fc9ff06f 50593 517
+45850513 c0cfe0ef 5c12983 fb1ff06f 50593 517 4ac50513 bf4fe0ef
+5c12983 f99ff06f 50593 517 3b050513 bdcfe0ef 48413 6412483
+5c12983 5812a03 f75ff06f 50593 517 40450513 bb8fe0ef 90413
+6412483 6012903 5c12983 5812a03 5412a83 f49ff06f 50593 517
+53050513 b8cfe0ef 90413 6412483 6012903 5c12983 5812a03 5412a83
+f1dff06f 50593 517 57050513 b60fe0ef 90413 6412483 6012903
+5c12983 5812a03 5412a83 ef1ff06f 40593 517 58450513 b34fe0ef
+ff800413 6412483 6012903 5c12983 5812a03 5412a83 ec5ff06f 50593
+517 51850513 b08fe0ef 6412483 6012903 5c12983 5812a03 5412a83
+e9dff06f 48593 517 53050513 ae0fe0ef ff800413 6412483 6012903
+5c12983 5812a03 5412a83 e71ff06f 50593 517 45850513 ab4fe0ef
+48413 6412483 6012903 5c12983 5812a03 5412a83 e45ff06f ffffe384
+ffffe33c 14*ffffe3a0 ffffe324 ffffe3a0 ffffe354 ffffe3a0 ffffe3a0 ffffe36c
+33323130 37363534 62613938 66656463 0 7830 203d3d3d 706d6953
+5520656c 2d78696e 656b696c 6c694620 73797365 206d6574 6f6d6544 3d3d3d20
+a0a 0 6d726f46 69747461 6620676e 73656c69 65747379 6977206d
+32206874 62203635 6b636f6c 2e2e2e73 a 4f525245 66203a52 6f665f73
+74616d72 69616620 2064656c 68746977 646f6320 64252065 a 75532020
+62726570 6b636f6c 20746120 636f6c62 a30206b 0 69422020 70616d74
+61747320 20737472 62207461 6b636f6c 20752520 20752528 636f6c62 a29736b
+0 6e492020 2065646f 6c626174 74732065 73747261 20746120 636f6c62
+7525206b 75252820 6f6c6220 29736b63 a 61442020 61206174 20616572
+72617473 61207374 6c622074 206b636f a7525 72462020 62206565 6b636f6c
+25203a73 46202c75 20656572 646f6e69 203a7365 a7525 6d726f46 63207461
+6c706d6f 2e657465 a0a 6e756f4d 676e6974 6c696620 73797365 2e6d6574
+a2e2e 4f525245 66203a52 6f6d5f73 20746e75 6c696166 77206465 20687469
+65646f63 a642520 0 656c6946 74737973 6d206d65 746e756f 202e6465
+6967614d 25203a63 a0a78 61657243 676e6974 6c696620 68272065 6f6c6c65
+7478742e 6e692027 6f6f7220 69642074 74636572 2e79726f a2e2e 6c6c6568
+78742e6f 74 4f525245 66203a52 5f656c69 61657263 66206574 656c6961
+69772064 63206874 2065646f a6425 69462020 6320656c 74616572 77206465
+20687469 646f6e69 64252065 a 6c6c6548 66202c6f 73656c69 65747379
+216d 74697257 20676e69 27732527 206f7420 656c6966 a2e2e2e 0
+4f525245 66203a52 5f656c69 74697277 61662065 64656c69 74697720 6f632068
+25206564 a64 72572020 2065746f 62206425 73657479 a0a 61657243
+676e6974 72696420 6f746365 27207972 64627573 20277269 72206e69 2e746f6f
+a2e2e 64627573 7269 4f525245 66203a52 6b6d5f73 20726964 6c696166
+77206465 20687469 65646f63 a642520 0 69442020 74636572 2079726f
+61657263 20646574 68746977 6f6e6920 25206564 a0a64 61657243 676e6974
+6c696620 74272065 2e747365 27747874 206e6920 64627573 2e2e7269 a2e
+74736574 7478742e 0 74697257 20676e69 73206f74 69646275 65742f72
+742e7473 2e2e7478 a2e 73696854 20736920 65742061 66207473 20656c69
+61206e69 62757320 65726964 726f7463 2e79 64616552 20676e69 6b636162
+6f726620 6827206d 6f6c6c65 7478742e 2e2e2e27 a 4f525245 66203a52
+5f656c69 64616572 69616620 2064656c 68746977 646f6320 64252065 a
+65522020 25206461 79622064 3a736574 73252720 a0a27 6b6f6f4c 20676e69
+27207075 64627573 20277269 72206e69 20746f6f 65726964 726f7463 2e2e2e79
+a 4f525245 64203a52 6c5f7269 756b6f6f 61662070 64656c69 74697720
+6f632068 25206564 a64 6f462020 20646e75 69207461 65646f6e a752520
+0 4f525245 49203a52 65646f6e 73696d20 6374616d 45202168 63657078
+20646574 202c6425 20746f67 a7525 6b6f6f4c 20676e69 27207075 74736574
+7478742e 6e692027 6f6f7220 69642074 74636572 2e79726f a2e2e 6e492020
+2065646f 69726576 64656966 726f6320 74636572 a0a2e 203d3d3d 616e6946
+6946206c 7973656c 6d657473 61745320 3d206574 a3d3d 6f542020 206c6174
+636f6c62 203a736b a7525 72462020 62206565 6b636f6c 25203a73 a75
+6f542020 206c6174 646f6e69 203a7365 a7525 72462020 69206565 65646f6e
+25203a73 a75 3d3d3d0a 6c6c4120 73657420 70207374 65737361 3d202164
+a3d3d
+</a>
+      <a name="dataWidth" val="32"/>
+    </comp>
+    <comp lib="4" loc="(750,810)" name="RAM">
+      <a name="addrWidth" val="18"/>
+      <a name="appearance" val="classic"/>
+      <a name="asyncread" val="true"/>
+      <a name="byteenables" val="byteEnables"/>
+      <a name="dataWidth" val="32"/>
+      <a name="databus" val="bidir"/>
+    </comp>
+    <comp lib="5" loc="(240,200)" name="TTY">
+      <a name="cols" val="80"/>
+      <a name="rows" val="12"/>
+    </comp>
+    <comp lib="5" loc="(430,270)" name="Keyboard"/>
+    <comp lib="8" loc="(175,75)" name="Text">
+      <a name="font" val="SansSerif bold 23"/>
+      <a name="text" val="Display:"/>
+    </comp>
+    <comp lib="8" loc="(495,245)" name="Text">
+      <a name="font" val="SansSerif bold 23"/>
+      <a name="text" val="Keyboard:"/>
+    </comp>
+    <wire from="(1020,710)" to="(1020,790)"/>
+    <wire from="(1030,700)" to="(1050,700)"/>
+    <wire from="(1050,620)" to="(1050,700)"/>
+    <wire from="(1050,700)" to="(1050,940)"/>
+    <wire from="(1050,940)" to="(1050,1080)"/>
+    <wire from="(110,170)" to="(120,170)"/>
+    <wire from="(120,170)" to="(120,190)"/>
+    <wire from="(120,190)" to="(130,190)"/>
+    <wire from="(120,210)" to="(130,210)"/>
+    <wire from="(130,730)" to="(160,730)"/>
+    <wire from="(140,780)" to="(160,780)"/>
+    <wire from="(140,810)" to="(160,810)"/>
+    <wire from="(150,580)" to="(160,580)"/>
+    <wire from="(160,130)" to="(230,130)"/>
+    <wire from="(170,200)" to="(180,200)"/>
+    <wire from="(170,240)" to="(180,240)"/>
+    <wire from="(180,200)" to="(180,210)"/>
+    <wire from="(180,210)" to="(190,210)"/>
+    <wire from="(180,230)" to="(180,240)"/>
+    <wire from="(180,230)" to="(190,230)"/>
+    <wire from="(210,150)" to="(220,150)"/>
+    <wire from="(220,150)" to="(220,200)"/>
+    <wire from="(220,200)" to="(240,200)"/>
+    <wire from="(220,220)" to="(250,220)"/>
+    <wire from="(230,130)" to="(230,190)"/>
+    <wire from="(230,190)" to="(240,190)"/>
+    <wire from="(250,210)" to="(250,220)"/>
+    <wire from="(290,300)" to="(300,300)"/>
+    <wire from="(300,300)" to="(300,310)"/>
+    <wire from="(300,310)" to="(310,310)"/>
+    <wire from="(300,330)" to="(310,330)"/>
+    <wire from="(340,590)" to="(480,590)"/>
+    <wire from="(340,620)" to="(500,620)"/>
+    <wire from="(340,650)" to="(450,650)"/>
+    <wire from="(340,680)" to="(420,680)"/>
+    <wire from="(340,710)" to="(360,710)"/>
+    <wire from="(340,740)" to="(400,740)"/>
+    <wire from="(340,750)" to="(390,750)"/>
+    <wire from="(340,760)" to="(380,760)"/>
+    <wire from="(340,770)" to="(370,770)"/>
+    <wire from="(350,320)" to="(360,320)"/>
+    <wire from="(350,360)" to="(360,360)"/>
+    <wire from="(360,1260)" to="(780,1260)"/>
+    <wire from="(360,320)" to="(360,330)"/>
+    <wire from="(360,330)" to="(370,330)"/>
+    <wire from="(360,350)" to="(360,360)"/>
+    <wire from="(360,350)" to="(370,350)"/>
+    <wire from="(360,710)" to="(360,1260)"/>
+    <wire from="(370,1200)" to="(780,1200)"/>
+    <wire from="(370,770)" to="(370,1200)"/>
+    <wire from="(370,770)" to="(680,770)"/>
+    <wire from="(380,1190)" to="(780,1190)"/>
+    <wire from="(380,760)" to="(380,1190)"/>
+    <wire from="(380,760)" to="(690,760)"/>
+    <wire from="(390,1180)" to="(780,1180)"/>
+    <wire from="(390,750)" to="(390,1180)"/>
+    <wire from="(390,750)" to="(700,750)"/>
+    <wire from="(400,1170)" to="(780,1170)"/>
+    <wire from="(400,340)" to="(440,340)"/>
+    <wire from="(400,740)" to="(400,1170)"/>
+    <wire from="(400,740)" to="(710,740)"/>
+    <wire from="(410,500)" to="(420,500)"/>
+    <wire from="(410,530)" to="(450,530)"/>
+    <wire from="(420,1130)" to="(610,1130)"/>
+    <wire from="(420,270)" to="(430,270)"/>
+    <wire from="(420,500)" to="(420,680)"/>
+    <wire from="(420,500)" to="(510,500)"/>
+    <wire from="(420,680)" to="(420,880)"/>
+    <wire from="(420,880)" to="(420,1130)"/>
+    <wire from="(420,880)" to="(610,880)"/>
+    <wire from="(440,280)" to="(440,340)"/>
+    <wire from="(440,340)" to="(660,340)"/>
+    <wire from="(450,1090)" to="(610,1090)"/>
+    <wire from="(450,530)" to="(450,650)"/>
+    <wire from="(450,530)" to="(510,530)"/>
+    <wire from="(450,650)" to="(450,710)"/>
+    <wire from="(450,710)" to="(450,920)"/>
+    <wire from="(450,710)" to="(620,710)"/>
+    <wire from="(450,920)" to="(450,1090)"/>
+    <wire from="(450,920)" to="(610,920)"/>
+    <wire from="(460,380)" to="(470,380)"/>
+    <wire from="(470,380)" to="(470,390)"/>
+    <wire from="(470,390)" to="(480,390)"/>
+    <wire from="(470,410)" to="(480,410)"/>
+    <wire from="(480,1030)" to="(510,1030)"/>
+    <wire from="(480,560)" to="(480,590)"/>
+    <wire from="(480,560)" to="(510,560)"/>
+    <wire from="(480,590)" to="(480,670)"/>
+    <wire from="(480,670)" to="(480,840)"/>
+    <wire from="(480,670)" to="(520,670)"/>
+    <wire from="(480,840)" to="(480,1030)"/>
+    <wire from="(480,840)" to="(510,840)"/>
+    <wire from="(500,590)" to="(500,620)"/>
+    <wire from="(500,590)" to="(510,590)"/>
+    <wire from="(500,620)" to="(1050,620)"/>
+    <wire from="(520,400)" to="(530,400)"/>
+    <wire from="(520,440)" to="(530,440)"/>
+    <wire from="(530,1030)" to="(530,1040)"/>
+    <wire from="(530,1030)" to="(670,1030)"/>
+    <wire from="(530,1050)" to="(550,1050)"/>
+    <wire from="(530,400)" to="(530,410)"/>
+    <wire from="(530,410)" to="(540,410)"/>
+    <wire from="(530,430)" to="(530,440)"/>
+    <wire from="(530,430)" to="(540,430)"/>
+    <wire from="(530,830)" to="(540,830)"/>
+    <wire from="(530,840)" to="(550,840)"/>
+    <wire from="(540,1070)" to="(550,1070)"/>
+    <wire from="(540,660)" to="(550,660)"/>
+    <wire from="(540,670)" to="(560,670)"/>
+    <wire from="(540,820)" to="(540,830)"/>
+    <wire from="(540,820)" to="(750,820)"/>
+    <wire from="(540,860)" to="(550,860)"/>
+    <wire from="(550,650)" to="(550,660)"/>
+    <wire from="(550,650)" to="(750,650)"/>
+    <wire from="(550,690)" to="(560,690)"/>
+    <wire from="(560,280)" to="(560,380)"/>
+    <wire from="(560,380)" to="(590,380)"/>
+    <wire from="(570,280)" to="(570,300)"/>
+    <wire from="(570,300)" to="(590,300)"/>
+    <wire from="(570,420)" to="(660,420)"/>
+    <wire from="(590,1060)" to="(600,1060)"/>
+    <wire from="(590,850)" to="(600,850)"/>
+    <wire from="(600,1060)" to="(600,1070)"/>
+    <wire from="(600,1070)" to="(600,1110)"/>
+    <wire from="(600,1070)" to="(610,1070)"/>
+    <wire from="(600,1110)" to="(610,1110)"/>
+    <wire from="(600,680)" to="(610,680)"/>
+    <wire from="(600,850)" to="(600,860)"/>
+    <wire from="(600,860)" to="(600,900)"/>
+    <wire from="(600,860)" to="(610,860)"/>
+    <wire from="(600,900)" to="(610,900)"/>
+    <wire from="(610,680)" to="(610,690)"/>
+    <wire from="(610,690)" to="(620,690)"/>
+    <wire from="(630,300)" to="(650,300)"/>
+    <wire from="(630,380)" to="(650,380)"/>
+    <wire from="(640,1080)" to="(650,1080)"/>
+    <wire from="(640,1120)" to="(780,1120)"/>
+    <wire from="(640,870)" to="(650,870)"/>
+    <wire from="(640,910)" to="(660,910)"/>
+    <wire from="(650,1080)" to="(650,1100)"/>
+    <wire from="(650,1100)" to="(780,1100)"/>
+    <wire from="(650,700)" to="(730,700)"/>
+    <wire from="(650,860)" to="(650,870)"/>
+    <wire from="(650,860)" to="(750,860)"/>
+    <wire from="(660,310)" to="(660,340)"/>
+    <wire from="(660,390)" to="(660,420)"/>
+    <wire from="(660,870)" to="(660,910)"/>
+    <wire from="(660,870)" to="(750,870)"/>
+    <wire from="(670,1030)" to="(670,1080)"/>
+    <wire from="(670,1080)" to="(780,1080)"/>
+    <wire from="(670,300)" to="(680,300)"/>
+    <wire from="(670,380)" to="(680,380)"/>
+    <wire from="(680,300)" to="(680,330)"/>
+    <wire from="(680,330)" to="(680,380)"/>
+    <wire from="(680,330)" to="(700,330)"/>
+    <wire from="(680,770)" to="(680,910)"/>
+    <wire from="(680,910)" to="(750,910)"/>
+    <wire from="(690,760)" to="(690,900)"/>
+    <wire from="(690,900)" to="(750,900)"/>
+    <wire from="(700,750)" to="(700,890)"/>
+    <wire from="(700,890)" to="(750,890)"/>
+    <wire from="(710,740)" to="(710,880)"/>
+    <wire from="(710,880)" to="(750,880)"/>
+    <wire from="(730,700)" to="(730,790)"/>
+    <wire from="(730,790)" to="(1020,790)"/>
+    <wire from="(740,920)" to="(740,930)"/>
+    <wire from="(740,920)" to="(750,920)"/>
+    <wire from="(760,1280)" to="(780,1280)"/>
+    <wire from="(800,510)" to="(810,510)"/>
+    <wire from="(800,540)" to="(820,540)"/>
+    <wire from="(800,570)" to="(810,570)"/>
+    <wire from="(810,510)" to="(810,530)"/>
+    <wire from="(810,530)" to="(820,530)"/>
+    <wire from="(810,550)" to="(810,570)"/>
+    <wire from="(810,550)" to="(820,550)"/>
+    <wire from="(910,540)" to="(920,540)"/>
+    <wire from="(910,560)" to="(930,560)"/>
+    <wire from="(920,520)" to="(920,540)"/>
+    <wire from="(920,520)" to="(930,520)"/>
+    <wire from="(960,1080)" to="(1050,1080)"/>
+    <wire from="(960,1180)" to="(980,1180)"/>
+    <wire from="(960,1200)" to="(990,1200)"/>
+    <wire from="(960,1220)" to="(980,1220)"/>
+    <wire from="(960,1240)" to="(980,1240)"/>
+    <wire from="(980,1170)" to="(980,1180)"/>
+    <wire from="(980,1170)" to="(990,1170)"/>
+    <wire from="(980,1220)" to="(980,1230)"/>
+    <wire from="(980,1230)" to="(990,1230)"/>
+    <wire from="(980,1240)" to="(980,1260)"/>
+    <wire from="(980,1260)" to="(990,1260)"/>
+    <wire from="(990,700)" to="(1010,700)"/>
+    <wire from="(990,940)" to="(1050,940)"/>
+  </circuit>
+</project>

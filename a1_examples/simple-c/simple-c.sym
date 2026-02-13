@@ -1,0 +1,7 @@
+00000048 T calc
+00000018 t exit
+00000078 T main
+0000001c T putchar
+00000028 T puts
+001ffffc R __stack_init
+00000000 T _start

@@ -1,0 +1,102 @@
+
+Memory Configuration
+
+Name             Origin             Length             Attributes
+rom              0x0000000000000000 0x0000000000010000 xrl
+ram              0x0000000000100000 0x0000000000100000 w !l
+*default*        0x0000000000000000 0xffffffffffffffff
+
+Linker script and memory map
+
+
+.init           0x0000000000000000       0x1c
+ *(.init)
+ .init          0x0000000000000000       0x1c crt0.o
+                0x0000000000000000                _start
+
+.text           0x000000000000001c       0x8c
+ *(.text)
+ .text          0x000000000000001c        0x0 crt0.o
+ .text          0x000000000000001c       0x8c main.o
+                0x000000000000001c                putchar
+                0x0000000000000028                puts
+                0x0000000000000048                calc
+                0x0000000000000078                main
+ *(.text.*)
+
+.rodata         0x00000000000000a8        0x9
+ *(.rodata)
+ *(.rodata.*)
+ .rodata.str1.4
+                0x00000000000000a8        0x9 main.o
+
+.rela.dyn       0x00000000000000b4        0x0
+ .rela.init     0x00000000000000b4        0x0 crt0.o
+
+.srodata
+ *(.srodata)
+ *(.srodata.*)
+
+.data           0x00000000000000b1        0x0
+ *(.data)
+ .data          0x00000000000000b1        0x0 crt0.o
+ .data          0x00000000000000b1        0x0 main.o
+ *(.data.*)
+
+.sdata
+ *(.sdata)
+ *(.sdata.*)
+
+.bss            0x0000000000100000        0x0
+ *(.bss)
+ .bss           0x0000000000100000        0x0 crt0.o
+ .bss           0x0000000000100000        0x0 main.o
+ *(.sbss)
+ *(COMMON)
+                0x00000000001ffffc                PROVIDE (__stack_init = ((ORIGIN (ram) + LENGTH (ram)) - 0x4))
+LOAD crt0.o
+LOAD main.o
+OUTPUT(simple-c elf32-littleriscv)
+
+.riscv.attributes
+                0x0000000000000000       0x21
+ .riscv.attributes
+                0x0000000000000000       0x1f crt0.o
+ .riscv.attributes
+                0x000000000000001f       0x21 main.o
+
+.comment        0x0000000000000000        0xf
+ .comment       0x0000000000000000        0xf main.o
+                                         0x10 (size before relaxing)
+
+.debug_line     0x0000000000000000      0x1d1
+ .debug_line    0x0000000000000000       0x55 crt0.o
+ .debug_line    0x0000000000000055      0x17c main.o
+
+.debug_info     0x0000000000000000      0x18f
+ .debug_info    0x0000000000000000       0x26 crt0.o
+ .debug_info    0x0000000000000026      0x169 main.o
+
+.debug_abbrev   0x0000000000000000      0x16a
+ .debug_abbrev  0x0000000000000000       0x14 crt0.o
+ .debug_abbrev  0x0000000000000014      0x156 main.o
+
+.debug_aranges  0x0000000000000000       0x40
+ .debug_aranges
+                0x0000000000000000       0x20 crt0.o
+ .debug_aranges
+                0x0000000000000020       0x20 main.o
+
+.debug_str      0x0000000000000000       0xd6
+ .debug_str     0x0000000000000000       0x58 crt0.o
+ .debug_str     0x0000000000000058       0x7e main.o
+                                         0xc6 (size before relaxing)
+
+.debug_loc      0x0000000000000000       0xba
+ .debug_loc     0x0000000000000000       0xba main.o
+
+.debug_ranges   0x0000000000000000       0x18
+ .debug_ranges  0x0000000000000000       0x18 main.o
+
+.debug_frame    0x0000000000000000       0x5c
+ .debug_frame   0x0000000000000000       0x5c main.o

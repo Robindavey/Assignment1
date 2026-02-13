@@ -1,0 +1,65 @@
+
+Memory Configuration
+
+Name             Origin             Length             Attributes
+rom              0x0000000000000000 0x0000000000010000 xrl
+ram              0x0000000000100000 0x0000000000100000 w !l
+*default*        0x0000000000000000 0xffffffffffffffff
+
+Linker script and memory map
+
+
+.init
+ *(.init)
+
+.text           0x0000000000000000       0x3c
+ *(.text)
+ .text          0x0000000000000000       0x3c simple.o
+ *(.text.*)
+
+.rodata
+ *(.rodata)
+ *(.rodata.*)
+
+.srodata
+ *(.srodata)
+ *(.srodata.*)
+
+.data           0x000000000000003c        0x0
+ *(.data)
+ .data          0x000000000000003c        0x0 simple.o
+ *(.data.*)
+
+.sdata
+ *(.sdata)
+ *(.sdata.*)
+
+.bss            0x0000000000100000        0x0
+ *(.bss)
+ .bss           0x0000000000100000        0x0 simple.o
+ *(.sbss)
+ *(COMMON)
+                [!provide]                        PROVIDE (__stack_init = ((ORIGIN (ram) + LENGTH (ram)) - 0x4))
+LOAD simple.o
+OUTPUT(simple-asm elf32-littleriscv)
+
+.riscv.attributes
+                0x0000000000000000       0x1f
+ .riscv.attributes
+                0x0000000000000000       0x1f simple.o
+
+.debug_line     0x0000000000000000       0x85
+ .debug_line    0x0000000000000000       0x85 simple.o
+
+.debug_info     0x0000000000000000       0x26
+ .debug_info    0x0000000000000000       0x26 simple.o
+
+.debug_abbrev   0x0000000000000000       0x14
+ .debug_abbrev  0x0000000000000000       0x14 simple.o
+
+.debug_aranges  0x0000000000000000       0x20
+ .debug_aranges
+                0x0000000000000000       0x20 simple.o
+
+.debug_str      0x0000000000000000       0x5c
+ .debug_str     0x0000000000000000       0x5c simple.o
